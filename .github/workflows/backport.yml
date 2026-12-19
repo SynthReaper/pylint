@@ -39,3 +39,10 @@ jobs:
           github_token: ${{ steps.app-token.outputs.token }}
           user_name: ${{ vars.BACKPORT_USER_NAME }}
           user_email: ${{ vars.BACKPORT_USER_EMAIL }}
+          # Same labels as the original PR, without the backport ones.
+          labels_template: "<%= JSON.stringify(labels) %>"
+          # Lowest open patch milestone of the base branch:
+          # maintenance/4.2.x -> 4.2.1 while it is open, then 4.2.2...
+          milestone_pattern:
+            '^<%= base.replace(/^maintenance\/|\.x$/g, "").replaceAll(".", "\\.")
+            %>\.\d+$'
